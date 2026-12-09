@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Net Forge">
+<meta name="theme-color" content="#1d2128">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<title>Net Forge — unfold STL to laser-cut nets</title>
+  <script type="module" crossorigin src="./assets/index-D720o8K4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DLNDrE1U.css">
+</head>
+<body>
+<div id="app" class="m3">
+  <header id="top">
+    <button id="bOpen" class="pri"><span class="lg">Open STL</span><span class="sm">Open</span></button>
+    <select id="sample" aria-label="Samples"><option value="">Samples</option><option value="rounded-box.stl">Rounded box</option><option value="dome.stl">Dome</option><option value="lampshade-cone.stl">Lampshade cone</option></select>
+    <span id="mname" class="muted small"></span>
+    <span class="sp"></span>
+    <div class="seg"><button id="t3" class="on">3D</button><button id="t2">Net</button></div>
+    <button id="bSvg" disabled>SVG</button>
+    <button id="bLb" disabled title="LightBurn .lbrn2"><span class="lg">LightBurn</span><span class="sm">LBRN</span></button>
+  </header>
+  <main id="stage3"><div id="v3"></div><div id="info3" class="info"></div>
+    <div id="empty"><h2>Net Forge</h2><p>Open an STL, select the area you want, and unfold it into a flat, laser-cuttable net.</p>
+      <p><button id="bOpen2" class="pri">Open STL…</button></p><p class="muted small">or try a sample:</p>
+      <p class="row c"><button data-sample="rounded-box.stl">Rounded box</button><button data-sample="dome.stl">Dome</button><button data-sample="lampshade-cone.stl">Lampshade</button></p></div>
+  </main>
+  <main id="stage2" hidden><div id="v2"></div><div id="info2" class="info"></div></main>
+  <footer id="tb3" class="tb">
+    <div class="grp">
+      <button data-mode="orbit" title="Rotate / move the view">✋<small>View</small></button>
+      <button data-mode="tap" class="on" title="Tap a face to toggle it">☝<small>Tap</small></button>
+      <button data-mode="paint" title="Drag to paint faces">🖌<small>Paint</small></button>
+      <button data-mode="smart" title="Tap to select a smooth region">✨<small>Smart</small></button>
+      <button id="bErase" title="Paint/tap removes instead of adds">⌫<small>Erase</small></button>
+    </div>
+    <div class="grp sl"><label id="lBrush">Brush <b id="vBrush"></b><input id="brush" type="range" min="0" max="30" step="1" value="0"></label>
+      <label>Smart angle <b id="vAng"></b><input id="ang" type="range" min="0" max="60" step="1" value="20"></label></div>
+    <div class="grp">
+      <button id="bGrow" title="Grow selection by one ring">＋<small>Grow</small></button>
+      <button id="bShrink" title="Shrink selection by one ring">－<small>Shrink</small></button>
+      <button id="bInv" title="Invert selection">◐<small>Invert</small></button>
+      <button id="bClear" title="Clear selection">✕<small>Clear</small></button>
+      <button id="bUndo" title="Undo" disabled>↶<small>Undo</small></button>
+      <button id="bWire" title="Show triangles">△<small>Wire</small></button>
+      <button id="bFit3" title="Fit view">⤢<small>Fit</small></button>
+    </div>
+    <button id="bUnfold" class="pri big" disabled>Unfold ▸</button>
+  </footer>
+  <footer id="tb2" class="tb" hidden>
+    <div class="grp">
+      <button id="bRotL" title="Rotate piece -15°">⟲<small>-15°</small></button>
+      <button id="bRotR" title="Rotate piece +15°">⟳<small>+15°</small></button>
+      <button id="bRot90" title="Rotate piece 90°">↻<small>90°</small></button>
+    </div>
+    <div class="grp">
+      <button id="bArr" title="Auto-arrange pieces on the sheet">▦<small>Arrange</small></button>
+      <button id="bFit2" title="Fit view">⤢<small>Fit</small></button>
+      <button id="bOpt" title="Net options">⚙<small>Options</small></button>
+    </div>
+    <button id="bBack" class="big">◂ Edit selection</button>
+  </footer>
+</div>
+<dialog id="opts">
+  <h3>Net options</h3>
+  <div class="grid2">
+    <label class="fld"><span>STL units</span><select id="oUnit"><option value="1">mm</option><option value="10">cm</option><option value="25.4">inches</option><option value="1000">meters</option></select></label>
+    <label class="fld"><span>Scale %</span><input id="oScale" inputmode="decimal"></label>
+    <label class="fld chk"><input id="oTabs" type="checkbox"> Glue tabs</label>
+    <label class="fld"><span>Tab width mm</span><input id="oTabW" inputmode="decimal"></label>
+    <label class="fld span2"><span>Tab fit</span><select id="oFit"><option value="balanced">Balanced (split a little so most tabs fit)</option><option value="tabs">Every tab must fit (more pieces)</option><option value="pieces">Fewest pieces (some edges may get no tab)</option></select></label>
+    <label class="fld chk"><input id="oNum" type="checkbox"> Edge numbers</label>
+    <label class="fld"><span>Number size mm</span><input id="oNumS" inputmode="decimal"></label>
+    <label class="fld chk"><input id="oMerge" type="checkbox"> Merge flat areas</label>
+    <label class="fld"><span>Flat if under °</span><input id="oFlat" inputmode="decimal"></label>
+    <label class="fld"><span>Sheet width mm</span><input id="oSW" inputmode="decimal"></label>
+    <label class="fld"><span>Sheet height mm</span><input id="oSH" inputmode="decimal"></label>
+    <label class="fld"><span>Gap between pieces mm</span><input id="oGap" inputmode="decimal"></label>
+    <label class="fld"><span>Material thickness mm (note)</span><input id="oThk" inputmode="decimal"></label>
+  </div>
+  <p class="muted small">Cut = red, score/fold = blue dashed, tabs = green, numbers = black. Matching numbers glue together. Orange edges are seams where no tab fit. The thickness is saved as a note; the net itself is not thickness-compensated.</p>
+  <div class="row"><span class="sp"></span><button id="oCancel">Cancel</button><button id="oOk" class="pri">Apply</button></div>
+</dialog>
+<input type="file" id="fileIn" accept=".stl,model/stl,application/sla,application/octet-stream" hidden>
+<div id="toast" hidden></div>
+</body>
+</html>
